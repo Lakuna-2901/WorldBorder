@@ -423,7 +423,7 @@ public class BorderData
 	// find closest safe Y position from the starting position
 	private double getSafeY(World world, int X, int Y, int Z, boolean flying)
 	{
-		// artificial height limit of 127 added for Nether worlds since CraftBukkit still incorrectly returns 255 for their max height, leading to players sent to the "roof" of the Nether
+		// artificial height limit of 127 for Nether worlds, so players are not sent to the "roof" of the Nether; originally added because CraftBukkit incorrectly returned 255 for their max height, kept as an intentional cap (Paper 1.21 reports the height correctly)
 		final boolean isNether = world.getEnvironment() == World.Environment.NETHER;
 		int limTop = isNether ? 125 : world.getMaxHeight() - 2;
 		final int highestBlockBoundary = Math.min(world.getHighestBlockYAt(X, Z) + 1, limTop);

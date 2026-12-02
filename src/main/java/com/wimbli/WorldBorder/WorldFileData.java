@@ -98,7 +98,7 @@ public class WorldFileData
 	// return a region file by index
 	public File regionFile(int index)
 	{
-		if (regionFiles.length < index)
+		if (regionFiles.length <= index)
 			return null;
 		return regionFiles[index];
 	}
